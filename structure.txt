@@ -1,0 +1,320 @@
+stayhome/
+│
+├── app/                        # App Router (main)
+│   ├── layout.js              # Main layout (header/footer)
+│   ├── page.js                # Home page
+│   │
+│   ├── listings/
+│   │   └── page.js            # All properties
+│   │
+│   ├── property/
+│   │   └── [slug]/
+│   │       └── page.js        # Property details (SEO)
+│   │
+│   ├── dashboard/             # Vendor panel
+│   │   └── page.js
+│   │
+│   ├── admin/                 # Admin panel
+│   │   └── page.js
+│   │
+│   └── api/                   # Backend APIs
+│       ├── auth/
+│       ├── properties/
+│       └── users/
+│
+├── components/                # Reusable UI
+│   ├── Header.js
+│   ├── Footer.js
+│   ├── PropertyCard.js
+│
+├── lib/                       # DB, helpers
+│   ├── prisma.js
+│   └── auth.js
+│
+├── styles/
+│   └── globals.css
+│
+├── public/                    # STATIC files
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│
+├── prisma/
+│   └── schema.prisma
+│
+└── .env
+
+
+
+
+Project: Convert existing Stayhome bootstrap template index.html into a full Next.js real estate platform
+
+Goal:
+Convert my existing bootstrap theme `index.html` into a Next.js application with pixel-perfect UI matching the original template as closely as possible, while adding real business features for a property sale/rent marketplace.
+
+Important conversion requirement:
+- Do not redesign the UI.
+- Preserve the existing template layout, spacing, colors, typography, sections, hero banner, topbar, navbar, cards, footer, modals, and overall visual appearance.
+- The output should look as close as possible to my provided `index.html`.
+- Convert the static HTML into proper Next.js architecture.
+- Use Next.js App Router.
+- Keep the original CSS and JS behavior where necessary for pixel-perfect matching, but refactor safely into Next.js structure.
+- Use assets from `public/` correctly.
+- Replace plain HTML links and static behavior with proper Next.js-compatible implementation.
+- Maintain SEO-friendly structure.
+
+Tech requirements:
+- Framework: Next.js
+- Use App Router
+- Use JavaScript unless TypeScript is necessary
+- Keep bootstrap theme styling
+- Use reusable components where possible, but do not break the visual match
+- Use proper folder structure for scalable app
+- SEO is required
+- Dynamic property detail pages must be SEO friendly
+- Prepare the codebase for future database/API integration if not fully implemented now
+
+Main business requirements:
+This website is for property sale and rent.
+There will be 3 main roles:
+1. Admin
+2. Vendor / Agent / Property owner
+3. Public user / customer
+
+Public website requirements:
+1. Home page
+- Must be converted from my provided `index.html`
+- Keep existing template design pixel-perfect
+- Hero section with property search
+- Services section
+- Property listing preview
+- About section
+- How it works section
+- Agent section
+- Blog section
+- Testimonials section
+- Contact section
+- Footer section
+
+2. Property listing page
+- Show all approved properties
+- Filter by:
+  - Buy / Rent
+  - City
+  - Property type
+  - Price range
+  - Bedrooms
+- Search functionality
+- Pagination or load more
+- Grid layout matching template style
+
+3. Property detail page
+- SEO-friendly dynamic route, e.g. `/property/[slug]`
+- Show:
+  - Property title
+  - Images gallery
+  - Price
+  - Property type
+  - City / address
+  - Description
+  - Amenities
+  - Vendor/agent details
+  - Inquiry / booking / contact form
+- Include metadata for SEO:
+  - title
+  - description
+  - og tags if possible
+
+4. Contact / inquiry form
+- User can submit inquiry for a property
+- Fields:
+  - Name
+  - Email
+  - Phone
+  - Message
+- This should be linked to the selected property
+- Save inquiry or prepare API structure for saving inquiry
+
+5. Authentication UI
+- Keep sign in / sign up modals or convert them into proper pages if better
+- Roles should be supported:
+  - admin
+  - vendor
+  - user
+
+Vendor / Agent requirements:
+1. Vendor dashboard
+- Protected route
+- Vendor can:
+  - add property
+  - edit own property
+  - delete own property
+  - upload multiple property images
+  - see status of property: pending / approved / rejected
+  - view inquiries received for own properties
+
+2. Add property form
+Fields should include:
+- Title
+- Slug
+- Buy or Rent
+- Property type
+- Price
+- City
+- Full address
+- Bedrooms
+- Bathrooms
+- Area / size
+- Description
+- Amenities
+- Featured image
+- Multiple gallery images
+- Contact phone
+- Contact email
+- Status should default to `pending`
+
+3. Vendor restrictions
+- Vendor can only manage own properties
+- Vendor cannot publish directly
+- Every new or updated listing should require admin approval before showing publicly
+
+Admin requirements:
+1. Admin dashboard
+- Protected admin-only route
+- Dashboard summary cards:
+  - total vendors
+  - total users
+  - total properties
+  - pending properties
+  - approved properties
+  - rejected properties
+  - total inquiries
+
+2. Admin property management
+- View all properties
+- Filter by status
+- Approve property
+- Reject property
+- Edit any property
+- Delete any property
+- View property owner/vendor details
+
+3. Admin vendor management
+- View all vendors
+- Approve / block / activate / deactivate vendor accounts
+- Edit vendor details if needed
+
+4. Admin user management
+- View all users
+- Manage accounts if needed
+
+5. Admin inquiry management
+- View all property inquiries/bookings
+- Filter by property / vendor / date
+- View inquiry details
+
+6. Admin content controls
+- Manage homepage content in future-ready way if possible
+- Manage testimonials/blog placeholders optionally
+- Keep code prepared for future CMS-like extension
+
+Approval workflow:
+- Vendor submits property
+- Property status becomes `pending`
+- Admin reviews property
+- Admin can mark:
+  - approved
+  - rejected
+- Only `approved` properties should appear on public listing and property detail pages
+
+Routing requirements:
+Create scalable Next.js routes like:
+- `/`
+- `/listings`
+- `/property/[slug]`
+- `/login`
+- `/register`
+- `/dashboard`
+- `/dashboard/properties`
+- `/dashboard/properties/add`
+- `/dashboard/inquiries`
+- `/admin`
+- `/admin/properties`
+- `/admin/vendors`
+- `/admin/users`
+- `/admin/inquiries`
+
+Suggested folder structure:
+- `app/`
+- `components/`
+- `public/`
+- `lib/`
+- `app/admin/...`
+- `app/dashboard/...`
+
+UI/UX requirements:
+- The homepage must remain visually as close as possible to my provided bootstrap template
+- Preserve original template classes and styling if needed
+- Make the rest of the new pages visually consistent with the template
+- Responsive design required
+- Pixel-perfect priority on homepage conversion
+- Do not replace the theme with a generic dashboard look unless necessary
+
+Template conversion requirements:
+- Convert existing `index.html` into Next.js JSX
+- Replace `class` with `className`
+- Replace normal asset paths with `/images/...`, `/css/...`, `/js/...`
+- Use `public/` folder for assets
+- Handle existing JS plugins carefully
+- If keeping Owl Carousel, initialize it in a Next.js-safe way
+- If replacing theme JS functionality, keep the final UI identical
+- Preserve top bar, navbar, hero, overlays, cards, sections, footer, modals, and animations
+- Match the provided template screenshot as closely as possible
+
+Code quality requirements:
+- Clean and modular code
+- Reusable components
+- No broken imports
+- No placeholder redesign
+- Keep code production-friendly
+- Add comments where necessary
+- Avoid changing the design structure unnecessarily
+
+Data/model requirements:
+Prepare app structure for these entities:
+- User
+- Vendor
+- Property
+- PropertyImage
+- Inquiry
+- Role
+- Status
+
+Property statuses:
+- pending
+- approved
+- rejected
+
+User roles:
+- admin
+- vendor
+- user
+
+Expected deliverables:
+1. Convert my current `index.html` into a Next.js homepage with pixel-perfect match
+2. Build Next.js app structure for public site + vendor dashboard + admin panel
+3. Create route/page scaffolding for listings, property details, vendor dashboard, and admin panel
+4. Add sample static/mock data if backend is not yet connected
+5. Ensure future-ready architecture for DB/API integration
+6. Keep SEO support for public pages
+
+Priority order:
+1. Pixel-perfect homepage conversion from existing template
+2. Public property listing + property detail pages
+3. Vendor dashboard
+4. Admin panel
+5. Inquiry/contact flow
+6. Future-ready backend integration structure
+
+Special instruction:
+Do not simplify the homepage into generic cards/header/footer. The homepage must closely match the provided bootstrap `index.html` design. The code should respect the original theme structure and styling.

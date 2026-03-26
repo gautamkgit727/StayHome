@@ -1,0 +1,137 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+  padding-right: 0 !important;
+}
+
+.hero-wrap.js-fullheight,
+.hero-wrap .js-fullheight {
+  min-height: 700px;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+.hero-wrap.hero-wrap-2,
+.hero-wrap.hero-wrap-2 .slider-text {
+  min-height: 600px;
+  height: 600px;
+}
+
+.ftco-animated {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal .close {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modal .close:focus {
+  outline: none;
+}
+
+.theme-link-button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-link-button:hover,
+.theme-link-button:focus,
+.register-link button:hover,
+.register-link button:focus {
+  outline: none;
+  text-decoration: underline;
+}
+
+.theme-carousel.owl-carousel {
+  display: block;
+}
+
+.theme-carousel.owl-carousel .owl-stage-outer {
+  overflow: hidden;
+}
+
+.theme-carousel.owl-carousel .owl-stage {
+  display: flex;
+  margin-left: -15px;
+  margin-right: -15px;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.theme-carousel.owl-carousel .owl-item {
+  min-width: 0;
+  min-height: 1px;
+  padding-left: 15px;
+  padding-right: 15px;
+  flex: 0 0 100%;
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 600px) {
+  .theme-carousel.owl-carousel .owl-item {
+    flex-basis: 50%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .theme-carousel.owl-carousel .owl-item {
+    flex-basis: 33.333333%;
+  }
+}
+
+.testimony-section .theme-carousel.owl-carousel .owl-item {
+  flex-basis: 100%;
+}
+
+@media (min-width: 600px) {
+  .testimony-section .theme-carousel.owl-carousel .owl-item {
+    flex-basis: 50%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .testimony-section .theme-carousel.owl-carousel .owl-item {
+    flex-basis: 33.333333%;
+  }
+}
+
+.theme-carousel .owl-dots {
+  margin-top: 20px;
+}
+
+.search-location .form-control,
+.contact-form .form-control {
+  box-shadow: none;
+}
+
+#map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
