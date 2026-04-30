@@ -318,3 +318,51 @@ Priority order:
 
 Special instruction:
 Do not simplify the homepage into generic cards/header/footer. The homepage must closely match the provided bootstrap `index.html` design. The code should respect the original theme structure and styling.
+
+
+//git cmd to init and publish
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git remote add origin https://github.com/gautamkgit727/StayHome.git
+git push -u origin main
+
+
+Command to push code in future
+git add .
+git commit -m "your message"
+git push
+
+
+GitHub = code backup + version control
+Vercel = hosting + automatic deploy on every push
+
+Vercel Git integration ke saath:
+
+har branch push par Preview Deployment ban sakta hai
+production branch par push/merge karne par Production Deployment hota hai
+custom domain bhi connect kiya ja sakta hai.
+1) Pehle samajh lo auto deploy kaise kaam karega
+
+Recommended flow:
+
+main branch = production
+dev ya feature branches = testing / preview
+aap GitHub par code push karoge
+Vercel automatically build karega
+agar main par push hua to live site update ho jayegi
+agar kisi aur branch par push hua to preview link milega.
+2) GitHub repo create karna
+
+GitHub par:
+
+login karo
+top right me +
+New repository
+repo name do, jaise my-next-app
+Public ya Private choose karo
+Create repository
+
+Uske baad apne local project folder me terminal kholo.

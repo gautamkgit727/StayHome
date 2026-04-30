@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirectIfAuthenticated } from "@/lib/auth";
 import PublicShell from "@/components/public/PublicShell";
 
@@ -6,8 +6,9 @@ export const metadata = {
   title: "Register",
 };
 
-export default async function RegisterPage() {
+export default async function RegisterPage({ searchParams }) {
   await redirectIfAuthenticated();
+  const params = await searchParams;
 
   return (
     <PublicShell>
@@ -27,6 +28,9 @@ export default async function RegisterPage() {
           <div className="row justify-content-center">
             <div className="col-md-7">
               <div className="bg-white p-5 shadow-sm rounded">
+                {params?.error === "exists" ? <div className="alert alert-danger">An account with this email already exists.</div> : null}
+                {params?.error === "failed" ? <div className="alert alert-danger">We could not create the account. Please try again.</div> : null}
+                {params?.created === "pending" ? <div className="alert alert-info">Vendor registration submitted. An admin must activate your account before sign-in.</div> : null}
                 <form action="/api/auth/register" method="POST">
                   <div className="row">
                     <div className="col-md-6">
@@ -60,6 +64,12 @@ export default async function RegisterPage() {
                           <option value="user">Public User / Customer</option>
                           <option value="vendor">Vendor / Agent / Owner</option>
                         </select>
+                      </div>
+                    </div>
+                    <div className="col-md-12">
+                      <div className="form-group">
+                        <label>Company / Agency</label>
+                        <input type="text" name="company" className="form-control" placeholder="Optional for customers, recommended for vendors" />
                       </div>
                     </div>
                   </div>

@@ -1,34 +1,35 @@
-﻿import { NextResponse } from "next/server";
-import { encodeSession, getDashboardHome } from "@/lib/auth";
+import { NextResponse } from "next/server";
+import { createSessionToken, getDashboardHome, setAuthCookie } from "@/lib/auth";
+import { verifyPassword } from "@/lib/password";
+import { isDatabaseConfigured } from "@/lib/db";
+import { readRequestData } from "@/lib/request-data";
 import { getUserByEmail } from "@/lib/site-data";
+import { getUserByEmail as getMockUserByEmail } from "@/lib/mock-data";
 
 export async function POST(request) {
-  const formData = await request.formData();
-  const email = String(formData.get("email") || "").trim();
-  const password = String(formData.get("password") || "").trim();
-  const redirectTo = String(formData.get("redirectTo") || "").trim();
+  const data = await readRequestData(request);
+  const email = String(data.email || "").trim();
+  const password = String(data.password || "").trim();
+  const redirectTo = String(data.redirectTo || "").trim();
 
-  const user = getUserByEmail(email);
-  if (!user || user.password !== password) {
+  let user = null;
+  let isValidPassword = false;
+
+  if (isDatabaseConfigured()) {
+    user = await getUserByEmail(email, { includePasswordHash: true });
+    isValidPassword = Boolean(user?.passwordHash && verifyPassword(password, user.passwordHash));
+  } else {
+    user = getMockUserByEmail(email);
+    isValidPassword = Boolean(user && user.password === password);
+  }
+
+  if (!user || !isValidPassword || user.status !== "active") {
     const url = new URL("/login?error=invalid", request.url);
     return NextResponse.redirect(url);
   }
 
-  const session = {
-    id: user.id,
-    name: user.name,
-    email: user.email,
-    role: user.role,
-    status: user.status,
-  };
-
-  const target = redirectTo || getDashboardHome(session);
+  const token = createSessionToken(user);
+  const target = redirectTo || getDashboardHome(user);
   const response = NextResponse.redirect(new URL(target, request.url));
-  response.cookies.set("stayhome_session", encodeSession(session), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-  });
-
-  return response;
+  return setAuthCookie(response, token);
 }

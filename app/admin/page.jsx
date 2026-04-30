@@ -1,10 +1,10 @@
-﻿import DashboardShell from "@/components/dashboard/DashboardShell";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 import MetricCard from "@/components/dashboard/MetricCard";
+import StatusBadge from "@/components/dashboard/StatusBadge";
 import { getAdminStats, getAllProperties } from "@/lib/site-data";
 
-export default function AdminPage() {
-  const stats = getAdminStats();
-  const latest = getAllProperties().slice(0, 5);
+export default async function AdminPage() {
+  const [stats, latest] = await Promise.all([getAdminStats(), getAllProperties()]);
 
   return (
     <DashboardShell
@@ -23,10 +23,10 @@ export default function AdminPage() {
         <MetricCard label="Total Inquiries" value={stats.totalInquiries} accent="dark" />
       </div>
 
-      <div className="bg-white shadow-sm rounded p-4 mb-4">
+      <div className="dashboard-panel mb-4">
         <h4 className="mb-3">Latest Property Pipeline</h4>
         <div className="table-responsive">
-          <table className="table table-hover mb-0">
+          <table className="table table-hover dashboard-table">
             <thead>
               <tr>
                 <th>Title</th>
@@ -36,12 +36,12 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {latest.map((property) => (
+              {latest.slice(0, 5).map((property) => (
                 <tr key={property.id}>
                   <td>{property.title}</td>
                   <td>{property.vendor?.name || "Unknown"}</td>
                   <td>{property.city}</td>
-                  <td>{property.status}</td>
+                  <td><StatusBadge status={property.status} /></td>
                 </tr>
               ))}
             </tbody>
@@ -49,7 +49,7 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <div className="bg-white shadow-sm rounded p-4">
+      <div className="dashboard-panel">
         <h4 className="mb-3">Future Content Controls</h4>
         <p className="mb-2">Homepage content blocks, testimonial sliders, and blog placeholders are organized for future CMS or admin-editor integration.</p>
         <p className="mb-0 text-muted">This pass keeps the template visually intact while preparing the data boundaries for future backend work.</p>

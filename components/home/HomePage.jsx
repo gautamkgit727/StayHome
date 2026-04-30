@@ -4,19 +4,28 @@ import PropertyCard from "@/components/public/PropertyCard";
 import ThemeCarousel from "@/components/public/ThemeCarousel";
 import MapEmbed from "@/components/public/MapEmbed";
 import {
-  blogPosts,
-  cities,
   getAgents,
+  getBlogPosts,
+  getCities,
   getFeaturedProperties,
-  propertyTypes,
-  services,
-  testimonials,
-  workflowSteps,
+  getPropertyTypes,
+  getServices,
+  getTestimonials,
+  getWorkflowSteps,
 } from "@/lib/site-data";
 
-export default function HomePage() {
-  const featuredProperties = getFeaturedProperties(5);
-  const agents = getAgents();
+export default async function HomePage() {
+  const [featuredProperties, agents, cities, propertyTypes, services, workflowSteps, blogPosts, testimonials] =
+    await Promise.all([
+      getFeaturedProperties(5),
+      getAgents(),
+      getCities(),
+      getPropertyTypes(),
+      getServices(),
+      getWorkflowSteps(),
+      getBlogPosts(),
+      getTestimonials(),
+    ]);
 
   return (
     <PublicShell showAuthModals showLoader>
@@ -120,7 +129,7 @@ export default function HomePage() {
           </div>
           <div className="row">
             <div className="col-md-12">
-              <ThemeCarousel className="carousel-properties" ariaLabel="Featured properties">
+              <ThemeCarousel className="carousel-properties" showArrows ariaLabel="Featured properties">
                 {featuredProperties.map((property) => (
                   <div key={property.id} className="item">
                     <PropertyCard property={property} />
@@ -208,7 +217,7 @@ export default function HomePage() {
                   <span>1</span>
                 </div>
                 <div className="media-body p-md-3">
-                  <h3 className="heading mb-3">{workflowSteps[0].title}</h3>
+                  <h3 className="heading mb-3">{workflowSteps[0]?.title}</h3>
                   <p className="mb-5">
                     Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live
                     the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large
@@ -224,7 +233,7 @@ export default function HomePage() {
                   <span>2</span>
                 </div>
                 <div className="media-body p-md-3">
-                  <h3 className="heading mb-3">{workflowSteps[1].title}</h3>
+                  <h3 className="heading mb-3">{workflowSteps[1]?.title}</h3>
                   <p className="mb-5">
                     Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live
                     the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large
@@ -240,7 +249,7 @@ export default function HomePage() {
                   <span>3</span>
                 </div>
                 <div className="media-body p-md-3">
-                  <h3 className="heading mb-3">{workflowSteps[2].title}</h3>
+                  <h3 className="heading mb-3">{workflowSteps[2]?.title}</h3>
                   <p className="mb-5">
                     Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live
                     the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large
@@ -285,7 +294,7 @@ export default function HomePage() {
           </div>
           <div className="row">
             <div className="col-md-12">
-              <ThemeCarousel className="carousel-agent" ariaLabel="Featured agents">
+              <ThemeCarousel className="carousel-agent" showArrows ariaLabel="Featured agents">
                 {agents.map((agent) => (
                   <div key={agent.id} className="item">
                     <div className="agent">
@@ -375,7 +384,7 @@ export default function HomePage() {
           </div>
           <div className="row ftco-animate justify-content-center">
             <div className="col-md-12">
-              <ThemeCarousel className="carousel-testimony ftco-owl" showDots ariaLabel="Client testimonials">
+              <ThemeCarousel className="carousel-testimony ftco-owl" showDots showArrows ariaLabel="Client testimonials">
                 {testimonials.map((testimonial) => (
                   <div key={testimonial.id} className="item">
                     <div className="testimony-wrap text-center py-4 pb-5">
@@ -506,3 +515,4 @@ export default function HomePage() {
     </PublicShell>
   );
 }
+

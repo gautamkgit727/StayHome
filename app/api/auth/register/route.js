@@ -1,28 +1,30 @@
-﻿import { NextResponse } from "next/server";
-import { encodeSession, getDashboardHome } from "@/lib/auth";
+import { NextResponse } from "next/server";
+import { createSessionToken, getDashboardHome, setAuthCookie } from "@/lib/auth";
+import { readRequestData } from "@/lib/request-data";
+import { createUser } from "@/lib/site-data";
 
 export async function POST(request) {
-  const formData = await request.formData();
-  const name = String(formData.get("name") || "Guest User").trim();
-  const email = String(formData.get("email") || "guest@example.com").trim();
-  const role = String(formData.get("role") || "user").trim();
-  const redirectTo = String(formData.get("redirectTo") || "").trim();
+  const data = await readRequestData(request);
+  const name = String(data.name || "").trim();
+  const email = String(data.email || "").trim();
+  const phone = String(data.phone || "").trim();
+  const password = String(data.password || "").trim();
+  const role = String(data.role || "user").trim();
+  const company = String(data.company || "").trim() || null;
+  const redirectTo = String(data.redirectTo || "").trim();
 
-  const session = {
-    id: `demo-${role}`,
-    name,
-    email,
-    role: role === "vendor" ? "vendor" : "user",
-    status: "active",
-  };
+  try {
+    const user = await createUser({ name, email, phone, password, role, company });
 
-  const target = redirectTo || getDashboardHome(session);
-  const response = NextResponse.redirect(new URL(target, request.url));
-  response.cookies.set("stayhome_session", encodeSession(session), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-  });
+    if (user.status === "active") {
+      const target = redirectTo || getDashboardHome(user);
+      const response = NextResponse.redirect(new URL(target, request.url));
+      return setAuthCookie(response, createSessionToken(user));
+    }
 
-  return response;
+    return NextResponse.redirect(new URL("/register?created=pending", request.url));
+  } catch (error) {
+    const reason = error?.message?.toLowerCase().includes("exists") ? "exists" : "failed";
+    return NextResponse.redirect(new URL(`/register?error=${reason}`, request.url));
+  }
 }

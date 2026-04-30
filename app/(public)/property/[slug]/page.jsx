@@ -9,7 +9,7 @@ import { getApprovedProperties, getPublicPropertyBySlug, getRelatedProperties } 
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const property = getPublicPropertyBySlug(slug);
+  const property = await getPublicPropertyBySlug(slug);
 
   if (!property) {
     return {
@@ -21,19 +21,20 @@ export async function generateMetadata({ params }) {
 }
 
 export async function generateStaticParams() {
-  return getApprovedProperties().map((property) => ({ slug: property.slug }));
+  const properties = await getApprovedProperties();
+  return properties.map((property) => ({ slug: property.slug }));
 }
 
 export default async function PropertyDetailPage({ params, searchParams }) {
   const { slug } = await params;
   const query = await searchParams;
-  const property = getPublicPropertyBySlug(slug);
+  const property = await getPublicPropertyBySlug(slug);
 
   if (!property) {
     notFound();
   }
 
-  const relatedProperties = getRelatedProperties(slug, 3);
+  const relatedProperties = await getRelatedProperties(slug, 3);
 
   return (
     <PublicShell>
@@ -60,7 +61,7 @@ export default async function PropertyDetailPage({ params, searchParams }) {
             <div className="col-lg-8">
               <img src={property.featuredImage} className="img-fluid rounded mb-4" alt={property.title} />
               <div className="row mb-4">
-                {property.gallery.map((image) => (
+                {property.gallery?.map((image) => (
                   <div key={image} className="col-md-4 mb-3">
                     <img src={image} className="img-fluid rounded" alt={property.title} />
                   </div>
@@ -97,7 +98,7 @@ export default async function PropertyDetailPage({ params, searchParams }) {
               <div className="mb-5">
                 <h3 className="mb-3">Amenities</h3>
                 <div className="row">
-                  {property.amenities.map((amenity) => (
+                  {property.amenities?.map((amenity) => (
                     <div key={amenity} className="col-md-6 mb-2">
                       <div className="bg-light rounded px-3 py-2">{amenity}</div>
                     </div>

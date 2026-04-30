@@ -1,7 +1,7 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import PublicShell from "@/components/public/PublicShell";
 import PropertyCard from "@/components/public/PropertyCard";
-import { filterPublicProperties, cities, priceRanges, propertyTypes } from "@/lib/site-data";
+import { filterPublicProperties, getCities, getPropertyTypes, priceRanges } from "@/lib/site-data";
 
 export const metadata = {
   title: "Property Listings",
@@ -10,7 +10,11 @@ export const metadata = {
 
 export default async function ListingsPage({ searchParams }) {
   const params = await searchParams;
-  const result = filterPublicProperties(params);
+  const [result, cities, propertyTypes] = await Promise.all([
+    filterPublicProperties(params),
+    getCities(),
+    getPropertyTypes(),
+  ]);
 
   const queryForPage = (page) => {
     const next = new URLSearchParams();

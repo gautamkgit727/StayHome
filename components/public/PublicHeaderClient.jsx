@@ -82,7 +82,7 @@ export default function PublicHeaderClient({ session, showAuthModals = false }) 
                   <span className="text">youremail@email.com</span>
                 </div>
                 <div className="col-md-5 pr-4 d-flex topper align-items-center text-lg-right justify-content-end">
-                  <p className="mb-0 register-link">
+                  <div className="mb-0 register-link">
                     {session ? (
                       <>
                         <Link className="mr-3" href={dashboardHref}>
@@ -111,7 +111,7 @@ export default function PublicHeaderClient({ session, showAuthModals = false }) 
                         <Link href="/login">Sign In</Link>
                       </>
                     )}
-                  </p>
+                  </div>
                 </div>
               </div>
             </div>
