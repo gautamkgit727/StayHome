@@ -40,7 +40,7 @@ export default function PublicFooter() {
             </div>
           </div>
           <div className="col-md">
-             <div className="ftco-footer-widget mb-4">
+            <div className="ftco-footer-widget mb-4">
               <h2 className="ftco-heading-2">Company</h2>
               <ul className="list-unstyled">
                 <li><Link href="/#about-section"><span className="icon-long-arrow-right mr-2"></span>About Us</Link></li>
@@ -55,9 +55,9 @@ export default function PublicFooter() {
               <h2 className="ftco-heading-2">Have a Questions?</h2>
               <div className="block-23 mb-3">
                 <ul>
-                  <li><span className="icon icon-map-marker"></span><span className="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
-                  <li><a href="tel:+23923929210"><span className="icon icon-phone"></span><span className="text">+2 392 3929 210</span></a></li>
-                  <li><a href="mailto:info@yourdomain.com"><span className="icon icon-envelope pr-4"></span><span className="text">info@yourdomain.com</span></a></li>
+                  <li><span className="icon icon-map-marker"></span><span className="text">Gaur City Center, Greater Noida</span></li>
+                  <li><a href="tel:+23923929210"><span className="icon icon-phone"></span><span className="text">+91 9990850599</span></a></li>
+                  <li><a href="mailto:info@yourdomain.com"><span className="icon icon-envelope pr-4"></span><span className="text">homexpert999@gmail.com</span></a></li>
                 </ul>
               </div>
             </div>
@@ -66,11 +66,12 @@ export default function PublicFooter() {
         <div className="row">
           <div className="col-md-12 text-center">
             <p>
-              Copyright &copy;{year} All rights reserved | This template is made with{' '}
+              Copyright &copy;{year} All rights reserved
+              {/*  | This template is made with{' '}
               <i className="icon-heart color-danger" aria-hidden="true"></i> by{' '}
               <a href="https://colorlib.com" target="_blank" rel="noreferrer">
                 Colorlib
-              </a>
+              </a> */}
             </p>
           </div>
         </div>

@@ -458,7 +458,7 @@ export default async function HomePage() {
                     </div>
                     <div>
                       <h3 className="mb-3">Address</h3>
-                      <p>198 West 21th Street, Suite 721 New York NY 10016</p>
+                      <p>Gaur City Center, Greater Noida</p>
                     </div>
                   </div>
                 </div>
@@ -470,7 +470,7 @@ export default async function HomePage() {
                     <div>
                       <h3 className="mb-3">Contact Number</h3>
                       <p>
-                        <a href="tel:+1235235598">+ 1235 2355 98</a>
+                        <a href="tel:+919990850599">+91 9990850599</a>
                       </p>
                     </div>
                   </div>
@@ -483,7 +483,7 @@ export default async function HomePage() {
                     <div>
                       <h3 className="mb-3">Email Address</h3>
                       <p>
-                        <a href="mailto:info@yoursite.com">info@yoursite.com</a>
+                        <a href="mailto:homexpert999@gmail.com">homexpert999@gmail.com</a>
                       </p>
                     </div>
                   </div>
@@ -496,8 +496,8 @@ export default async function HomePage() {
                     <div>
                       <h3 className="mb-3">Website</h3>
                       <p>
-                        <a href="https://yoursite.com" target="_blank" rel="noreferrer">
-                          yoursite.com
+                        <a href="https://homexpertt.com" target="_blank" rel="noreferrer">
+                          homexpertt.com
                         </a>
                       </p>
                     </div>

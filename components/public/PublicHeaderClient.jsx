@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import AuthModals from "@/components/public/AuthModals";
 
@@ -73,13 +74,13 @@ export default function PublicHeaderClient({ session, showAuthModals = false }) 
                   <div className="icon mr-2 d-flex justify-content-center align-items-center">
                     <span className="icon-phone2"></span>
                   </div>
-                  <span className="text">+ 1235 2355 98</span>
+                  <span className="text">+91 9990850599</span>
                 </div>
                 <div className="col-md pr-4 d-flex topper align-items-center">
                   <div className="icon mr-2 d-flex justify-content-center align-items-center">
                     <span className="icon-paper-plane"></span>
                   </div>
-                  <span className="text">youremail@email.com</span>
+                  <span className="text">homexpert999@gmail.com</span>
                 </div>
                 <div className="col-md-5 pr-4 d-flex topper align-items-center text-lg-right justify-content-end">
                   <div className="mb-0 register-link">
@@ -122,7 +123,15 @@ export default function PublicHeaderClient({ session, showAuthModals = false }) 
       <nav className={navbarClassName} id="ftco-navbar">
         <div className="container">
           <Link className="navbar-brand" href="/" onClick={handleNavLinkClick}>
-            Stayhome
+            {/* Stayhome */}
+            <Image
+              src="/images/home_expert_logo2.png"
+              alt="Home Expert"
+              width={180}
+              height={60}
+              className="dashboard-brand-logo-image"
+              priority
+            />
           </Link>
 
           <button
